@@ -1,0 +1,130 @@
+*{box-sizing:border-box}
+:root{--ink:#112c47;--hot:#ff835f;--teal:#006f70;--gap:clamp(12px,1.6vw,24px);color:var(--ink);font:17px/1.53 "Segoe UI",system-ui,sans-serif;scroll-padding-top:24px}
+body{margin:auto;width:min(1180px,93%)}
+a,button{color:inherit;font:inherit;cursor:pointer}
+a{text-decoration:none}
+button{border:0;padding:0;background:none}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #009fbe;outline-offset:4px}
+.skip{position:absolute;top:-150px;background:white;padding:10px;z-index:5}
+.skip:focus{top:0}
+header,nav,.brand,.price,.tag,.sample,.offerlink,.buy,.gallery span,summary,footer{display:flex;align-items:center}
+header,footer,.gallery span,summary{justify-content:space-between}
+header{height:80px}
+.brand{font-size:clamp(18px,2vw,25px);font-weight:850;letter-spacing:-1px}
+.brand svg{width:1.6em;margin-right:9px}
+.brand span,em{color:#c94424;font-style:normal}
+nav{display:none;gap:clamp(16px,3vw,44px);font-weight:600;font-size:16px}
+.offerlink,.buy{font-weight:700;gap:12px;border-radius:100px;background:var(--ink);color:white;padding:12px 21px;font-size:15px}
+.offerlink svg,.buy svg,.sample svg,.tag svg,.gallery svg{width:1.3em}
+.offerlink:hover,.buy:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 6px 16px #00132a26}
+.hero,.cards,.pair,.split,.gallery,.steps,#oferta{display:grid;gap:var(--gap)}
+.intro,.art,#oferta{border-radius:clamp(24px,2.4vw,36px);position:relative;overflow:hidden}
+.intro,#oferta{background:var(--ink);color:white;padding:clamp(24px,4vw,56px)}
+.tag,.label{text-transform:uppercase;font-size:13px;font-weight:750;letter-spacing:1.6px;color:var(--teal);gap:10px}
+.tag,#oferta .label{color:#80ead9}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:820;letter-spacing:-.05em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(40px,11vw,72px);margin:22px 0}
+h1 span,#oferta span{color:var(--hot);position:relative}
+h1 span:after{content:"";position:absolute;bottom:-5px;left:-3%;width:108%;height:8%;border-top:4px solid currentColor;border-radius:60%;transform:rotate(-4deg)}
+h1 small{display:block;font-size:.57em;line-height:1.09;letter-spacing:-.038em;margin-top:18px;font-weight:700;max-width:14em}
+p{margin-top:10px;color:#425469}
+.intro p,#oferta p{color:#e0eaf3;max-width:420px}
+.price{margin-top:29px;gap:clamp(14px,2vw,32px)}
+.price strong{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;white-space:nowrap}
+.buy{background:var(--hot);color:#101f36;font-size:18px;padding:16px clamp(21px,3vw,46px);gap:20px;white-space:nowrap}
+.buy:hover{background:#ff9975}
+.demo{font-size:13px;color:#c5d5e5;margin-top:7px;display:block}
+[hidden]{display:none!important}
+.sample{width:fit-content;font-weight:650;font-size:16px;gap:10px;margin-top:20px;text-decoration:underline;text-underline-offset:4px}
+.art{background:linear-gradient(132deg,#ff9963,#ff694b 78%);display:grid;place-items:center;min-height:320px;aspect-ratio:1.13}
+.art:before,.art:after{content:"";position:absolute;inset:0;background:linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(125deg,#0009,transparent 54%,#0007)}
+.art:after{background:#ffb16b;inset:12% 9%;border-radius:48% 52% 55% 45%;transform:rotate(-22deg);mask-image:none;opacity:.55}
+.draw{position:absolute;width:100%;height:100%;z-index:1}
+.book{height:73%;aspect-ratio:780/1103;transform:perspective(1250px) rotateZ(-10deg) rotateY(-19deg) rotateX(7deg);position:absolute;z-index:2;filter:drop-shadow(12px 22px 13px #68231570)}
+.book img{width:100%;height:100%;border-radius:3px 6px 5px 3px;display:block}
+.book:after,.book:before{content:"";position:absolute}
+.book:before{inset:1% -6% -3% 3%;background:repeating-linear-gradient(90deg,#fff7e6 0 1px,#d8c5a7 1px 2px);border:3px solid var(--ink);border-radius:6px;z-index:-1;clip-path:polygon(0 0,94% 0,100% 3%,100% 100%,4% 100%,0 97%)}
+.book:after{inset:0;background:linear-gradient(90deg,#0004,transparent 1%,#fff3 2%,#0002 3%,transparent 5%,#fff1 70%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(36px,5vw,68px) auto 0;text-align:center;max-width:1010px;font-weight:600}
+.stats div+div{border-left:1px solid #c9cfd2}
+.stats b{display:block;color:#db502d;line-height:1.04;font-size:clamp(42px,5.4vw,72px);letter-spacing:-.05em;margin-bottom:8px;font-weight:800}
+.block{margin:clamp(64px,8vw,106px) auto}
+h2{font-size:clamp(36px,4.3vw,58px);text-align:center;margin:0 0 .76em}
+h3{font-size:1.19em;line-height:1.25;letter-spacing:-.025em}
+.label{text-align:center;margin-bottom:15px}
+article,details,aside,.gallery button{padding:clamp(22px,2.3vw,34px);background:white;border-radius:22px;box-shadow:0 6px 26px #142b4409}
+.cards svg{width:52px;color:var(--teal);background:#def6ef;border-radius:16px;padding:11px;margin-bottom:14px}
+.cards article:nth-child(even) svg{color:#b63617;background:#ffebe1}
+.split,#oferta{align-items:center}
+.student{width:min(78%,400px);height:auto;justify-self:center}
+.steps article{display:flex;align-items:center;gap:5%}
+.steps b{font-size:clamp(36px,5vw,68px);color:#087976;letter-spacing:-.06em}
+.gallery{grid-template-columns:repeat(2,1fr)}
+.gallery button{padding:10px;border-radius:14px}
+.gallery img{width:100%;height:auto;border-radius:6px;border:1px solid #ddd}
+.gallery span{font-size:14px;font-weight:700;padding:8px 3px;text-align:left}
+.gallery svg{flex-shrink:0}
+#srodek .sample{margin:30px auto;color:var(--teal)}
+details{margin:10px auto;padding:0 5%;max-width:880px}
+summary{cursor:pointer;list-style:none;padding:20px 0;gap:20px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:24px;color:var(--teal)}
+details[open] summary:after{content:"−"}
+details p{padding-bottom:26px;margin:0}
+.toc div{display:flex;justify-content:space-between;border-top:1px solid #ddd;padding:10px 0;gap:18px}
+.toc b{white-space:nowrap}
+aside{background:#dff4ef;margin-top:var(--gap)}
+#oferta h2,#oferta .label{text-align:left;margin-bottom:15px}
+#oferta p{max-width:520px;font-size:16px}
+footer{padding:32px 0 52px;border-top:1px solid #ccd3d5;font-size:15px;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:underline}
+dialog{background:white;color:var(--ink);border:none;padding:0;border-radius:18px;max-width:94vw;max-height:92dvh}
+dialog::backdrop{background:#081c32cc}
+dialog img{display:block;width:min(780px,94vw);height:auto}
+dialog button{position:sticky;top:8px;margin:5px 8px 5px auto;display:block;background:var(--ink);color:white;border-radius:50%;width:44px;height:44px;font-size:27px}
+dialog section{padding:12px 30px 38px;max-width:480px}
+dialog h2{text-align:left;font-size:32px}
+@media(max-width:520px){
+:root{font-size:16px}
+header{height:70px}
+.offerlink{font-size:13px;padding:11px 14px;gap:6px}
+.intro{padding:28px 6%}
+.stats{font-size:14px}
+.buy{font-size:16px;gap:10px;padding:15px 20px}
+h1{font-size:11.5vw}
+.tag{font-size:11px}
+.cards article{padding:22px 18px 22px 78px;position:relative}
+.cards svg{position:absolute;left:15px;width:46px}
+.steps article{align-items:start;padding:20px 16px}
+.art{aspect-ratio:1.1;min-height:0}
+}
+@media(min-width:660px){
+.cards,.pair{grid-template-columns:1fr 1fr}
+.gallery{grid-template-columns:repeat(4,1fr)}
+.split{grid-template-columns:4fr 6fr}
+}
+@media(min-width:840px){
+.hero{grid-template-columns:1.06fr 1fr}
+.art{aspect-ratio:auto}
+h1{font-size:min(5.65vw,74px)}
+.intro p{font-size:clamp(17px,1.42vw,19px)}
+.cards{grid-template-columns:repeat(3,1fr)}
+nav{display:flex}
+#oferta{grid-template-columns:1.35fr 1fr}
+#oferta>div+div{justify-self:center}
+header{height:94px}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+button,.offerlink,.book{transition:transform .28s,background-color .28s}
+.gallery button:hover{transform:translateY(-5px)}
+.art:hover .book{transform:perspective(1250px) rotateZ(-7deg) rotateY(-14deg) translateY(-4px)}
+}
+html{background:radial-gradient(ellipse 42% 430px at -9% 1150px,#e1f1ed 95%,transparent 95.3%),radial-gradient(ellipse 34% 380px at 108% 850px,#fcebdc 95%,transparent 95.3%),#faf9f5}
+body{background:none}
+.book{height:auto;width:min(53%,360px)}
+@media(max-width:839px){.book{width:46%}}
+@media(max-width:355px){.buy{font-size:15px;padding:14px 15px}.sample{font-size:14px}.price{gap:10px}}
+@media(prefers-reduced-motion:reduce){.buy:hover,.offerlink:hover{transform:none}}
