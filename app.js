@@ -1,14 +1,9 @@
 const dialog = document.querySelector("dialog")
 const preview = dialog.querySelector("img")
-const demo = dialog.querySelector("section")
 function show(image) {
-  preview.hidden = !image
-  demo.hidden = Boolean(image)
-  if (image) {
-    preview.src = image.src
-    preview.alt = image.alt
-  }
-  dialog.setAttribute("aria-label", image ? image.alt : "Wersja demonstracyjna")
+  preview.src = image.src
+  preview.alt = image.alt
+  dialog.setAttribute("aria-label", image.alt)
   dialog.showModal()
   dialog.scrollTop = 0
 }
@@ -42,7 +37,6 @@ if (typeof sellerDetails === "string" && sellerDetails.trim()) {
 if (typeof termsUrl === "string" && termsUrl) link("terms", termsUrl)
 if (typeof privacyUrl === "string" && privacyUrl) link("privacy", privacyUrl)
 const target = typeof checkoutUrl === "string" && /^https:\/\/(?:[a-z0-9-]+\.)*naffy\.io\/[^\s]+$/i.test(checkoutUrl) ? checkoutUrl : ""
-document.querySelectorAll(".demo").forEach(label => label.hidden = Boolean(target))
-document.querySelectorAll(".buy").forEach(button => {
-  button.onclick = () => target ? location.assign(target) : show()
-})
+if (target) {
+  document.querySelectorAll(".buy").forEach(link => link.href = target)
+}

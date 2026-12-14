@@ -35,7 +35,7 @@ p{margin-top:10px;color:#425469}
 .price strong{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;white-space:nowrap}
 .buy{background:var(--hot);color:#101f36;font-size:18px;padding:16px clamp(21px,3vw,46px);gap:20px;white-space:nowrap}
 .buy:hover{background:#ff9975}
-.demo{font-size:13px;color:#c5d5e5;margin-top:7px;display:block}
+.payment{font-size:13px;color:#c5d5e5;margin-top:7px;display:block}
 [hidden]{display:none!important}
 .sample{width:fit-content;font-weight:650;font-size:16px;gap:10px;margin-top:20px;text-decoration:underline;text-underline-offset:4px}
 .art{background:linear-gradient(132deg,#ff9963,#ff694b 78%);display:grid;place-items:center;min-height:320px;aspect-ratio:1.13}
