@@ -128,3 +128,9 @@ body{background:none}
 @media(max-width:839px){.book{width:46%}}
 @media(max-width:355px){.buy{font-size:15px;padding:14px 15px}.sample{font-size:14px}.price{gap:10px}}
 @media(prefers-reduced-motion:reduce){.buy:hover,.offerlink:hover{transform:none}}
+
+.inside{max-width:720px;text-align:center;margin:-8px auto 30px}
+.legal{display:grid;gap:8px}
+footer>div{max-width:100%;overflow-wrap:anywhere}
+dialog section h2{font-size:clamp(25px,6vw,32px)}
+.stats b{color:#c44223}

@@ -1,1 +1,5 @@
 const checkoutUrl = ""
+const brandEmail = ""
+const sellerDetails = ""
+const termsUrl = ""
+const privacyUrl = ""

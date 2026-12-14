@@ -19,11 +19,30 @@ dialog.querySelector("button").onclick = () => dialog.close()
 dialog.onclick = event => {
   if (event.target === dialog) dialog.close()
 }
-if (typeof checkoutUrl === "string" && /^https:\/\/[^/\s]+/.test(checkoutUrl)) {
-  document.querySelectorAll(".demo").forEach(label => label.hidden = true)
-  document.querySelectorAll(".buy").forEach(button => {
-    button.onclick = () => location.assign(checkoutUrl)
-  })
-} else {
-  document.querySelectorAll(".buy").forEach(button => button.onclick = () => show())
+document.querySelector("#rights").onclick = () => {
+  document.querySelector("#prawa").open = true
 }
+function link(id, url) {
+  const item = document.getElementById(id)
+  if (!URL.canParse(url) || new URL(url).protocol !== "https:") return
+  item.href = url
+  item.hidden = false
+}
+if (typeof brandEmail === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(brandEmail)) {
+  const email = document.querySelector("#email")
+  email.href = "mailto:" + brandEmail
+  email.textContent = "Kontakt i reklamacje • " + brandEmail
+  email.hidden = false
+}
+if (typeof sellerDetails === "string" && sellerDetails.trim()) {
+  const seller = document.querySelector("#seller")
+  seller.textContent = sellerDetails
+  seller.hidden = false
+}
+if (typeof termsUrl === "string" && termsUrl) link("terms", termsUrl)
+if (typeof privacyUrl === "string" && privacyUrl) link("privacy", privacyUrl)
+const target = typeof checkoutUrl === "string" && /^https:\/\/(?:[a-z0-9-]+\.)*naffy\.io\/[^\s]+$/i.test(checkoutUrl) ? checkoutUrl : ""
+document.querySelectorAll(".demo").forEach(label => label.hidden = Boolean(target))
+document.querySelectorAll(".buy").forEach(button => {
+  button.onclick = () => target ? location.assign(target) : show()
+})
